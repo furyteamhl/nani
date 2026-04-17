@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Batman &amp; Gatubela 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --font-display: 'Cinzel Decorative', cursive;
+      --font-body:    'Lora', Georgia, serif;
+    }
+    html, body {
+      width:100%; min-height:100vh;
+      background:#04001a;
+      display:flex; align-items:center; justify-content:center;
+      overflow-x:hidden;
+    }
+
+    /* ─── Escena ─── */
+    .scene {
+      position:relative;
+      width:min(480px, 96vw);
+      min-height:640px;
+      border-radius:24px;
+      overflow:hidden;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:flex-end;
+      padding-bottom:2rem;
+      box-shadow:
+        0 0 60px  rgba(180,60,120,.30),
+        0 0 130px rgba(80,0,140,.22);
+    }
+    #sky { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .content { position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; width:100%; }
+
+    /* ─── Título ─── */
+    .title-text {
+      font-family:var(--font-display);
+      color:rgba(255,210,235,.75);
+      font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+      margin-bottom:.7rem;
+      text-shadow:0 0 14px rgba(255,110,180,.6);
+    }
+
+    /* ─── Pareja flotando ─── */
+    .couple-wrap { animation:floatCouple 3.4s ease-in-out infinite; margin-bottom:-18px; }
+    @keyframes floatCouple {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-9px); }
+    }
+
+    /* ─── Corazones latiendo ─── */
+    .hearts-burst {
+      position:absolute;
+      top:0; left:0; width:100%; height:100%;
+      pointer-events:none; z-index:6;
+      overflow:hidden;
+    }
+    .h-particle {
+      position:absolute;
+      font-size:16px;
+      animation:heartFloat 2.2s ease-in forwards;
+      opacity:0;
+    }
+    @keyframes heartFloat {
+      0%   { opacity:1; transform:translateY(0) scale(.6); }
+      60%  { opacity:.9; transform:translateY(-55px) scale(1.1); }
+      100% { opacity:0; transform:translateY(-100px) scale(.8); }
+    }
+
+    /* ─── Rosa ─── */
+    .rose-wrap {
+      cursor:pointer;
+      position:relative; z-index:2;
+      transition:transform .18s ease;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      animation:glowPulse 2.6s ease-in-out infinite;
+    }
+    .rose-wrap:hover  { transform:scale(1.07); }
+    .rose-wrap:active { transform:scale(0.96); }
+    @keyframes glowPulse {
+      0%,100% { filter:drop-shadow(0 0  8px rgba(255,96,144,.62)); }
+      50%      { filter:drop-shadow(0 0 28px rgba(255,80,185,.90)); }
+    }
+
+    /* ─── Pétalos bloom ─── */
+    .petal { transform-origin:50% 100%; }
+    .rose-wrap.blooming .petal              { animation:bloom .65s ease forwards; }
+    .rose-wrap.blooming .petal:nth-child(1) { animation-delay:.00s; }
+    .rose-wrap.blooming .petal:nth-child(2) { animation-delay:.07s; }
+    .rose-wrap.blooming .petal:nth-child(3) { animation-delay:.13s; }
+    .rose-wrap.blooming .petal:nth-child(4) { animation-delay:.19s; }
+    .rose-wrap.blooming .petal:nth-child(5) { animation-delay:.25s; }
+    .rose-wrap.blooming .petal:nth-child(6) { animation-delay:.31s; }
+    .rose-wrap.blooming .petal:nth-child(7) { animation-delay:.37s; }
+    .rose-wrap.blooming .petal:nth-child(8) { animation-delay:.43s; }
+    @keyframes bloom {
+      0%   { transform:scale(1)    rotate(0deg); }
+      40%  { transform:scale(1.42) rotate(var(--r,10deg)); }
+      100% { transform:scale(1.22) rotate(0deg); }
+    }
+
+    /* ─── Mensaje ─── */
+    .msg-box {
+      display:none;
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(255,150,180,.36);
+      border-radius:20px;
+      padding:1.2rem 1.6rem;
+      max-width:292px; text-align:center;
+      margin-top:1.1rem;
+      animation:fadeInUp .65s ease forwards;
+    }
+    .msg-box.visible { display:block; }
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(22px) scale(.93); }
+      to   { opacity:1; transform:translateY(0)    scale(1);   }
+    }
+    .msg-box p {
+      font-family:var(--font-body);
+      color:#ffe4f0; font-size:13.5px; line-height:1.78; margin:0 0 .35rem;
+    }
+    .msg-box .sub {
+      font-family:var(--font-body); font-style:italic;
+      font-size:11.5px; color:rgba(255,200,220,.56); margin-top:.3rem;
+    }
+
+    /* ─── Hint ─── */
+    .hint {
+      font-family:var(--font-body); font-style:italic;
+      color:rgba(255,200,220,.45); font-size:12px;
+      margin-top:.85rem; letter-spacing:.05em;
+    }
+
+    /* ─── Pétalos cayendo ─── */
+    .petal-particle {
+      position:absolute; pointer-events:none;
+      animation:petalsFall 1.7s ease-in forwards;
+      z-index:20;
+    }
+    @keyframes petalsFall {
+      0%   { opacity:1; transform:translateY(-10px) rotate(0deg);   }
+      100% { opacity:0; transform:translateY(155px)  rotate(360deg); }
+    }
+
+    /* ─── Pulso beso ─── */
+    @keyframes kissPulse {
+      0%,100% { transform:scale(1); }
+      50%      { transform:scale(1.18); }
+    }
+    .kiss-dot { animation:kissPulse 1s ease-in-out infinite; transform-origin:center; }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <canvas id="sky"></canvas>
+  <div class="hearts-burst" id="heartsBurst"></div>
+
+  <div class="content">
+    <p class="title-text">&#10086; toca la rosa &#10086;</p>
+
+    <!-- ════════════════════════════════════════════
+         FUNKO POP — BESO Y ABRAZO
+         Batman inclinado a la derecha hacia Gatubela
+         Gatubela inclinada a la izquierda hacia Batman
+    ════════════════════════════════════════════ -->
+    <div class="couple-wrap">
+      <svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ══════ BATMAN (izquierda, inclinado hacia la derecha) ══════ -->
+        <g transform="rotate(12, 85, 130)">
+          <!-- capa trasera -->
+          <path d="M55 128 Q32 140 20 162 Q44 152 58 138 Z" fill="#1a1a1a"/>
+          <path d="M112 128 Q128 136 132 155 Q116 148 108 136 Z" fill="#1a1a1a"/>
+
+          <!-- cuerpo -->
+          <rect x="58" y="118" width="42" height="36" rx="8" fill="#363636"/>
+          <!-- símbolo bat -->
+          <ellipse cx="79" cy="130" rx="12" ry="7" fill="#f0c030"/>
+          <path d="M67 127 Q73 119 79 124 Q85 119 91 127" fill="#1e1e1e" stroke="#f0c030" stroke-width=".7"/>
+          <!-- cinturón -->
+          <rect x="58" y="140" width="42" height="7" rx="3" fill="#f0c030"/>
+          <rect x="70" y="137" width="14" height="12" rx="3" fill="#c89a10"/>
+          <!-- brazos abrazando -->
+          <!-- brazo izq hacia atrás -->
+          <rect x="42" y="122" width="18" height="10" rx="5" fill="#363636"/>
+          <!-- brazo der (extendido abrazando a gatubela) -->
+          <path d="M100 127 Q128 120 148 118" stroke="#363636" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <!-- mano en la cintura de gatubela -->
+          <ellipse cx="150" cy="118" rx="8" ry="7" fill="#363636"/>
+
+          <!-- piernas -->
+          <rect x="61" y="151" width="16" height="22" rx="6" fill="#2a2a2a"/>
+          <rect x="79" y="151" width="16" height="22" rx="6" fill="#2a2a2a"/>
+          <!-- botas -->
+          <rect x="57" y="165" width="21" height="10" rx="4" fill="#111"/>
+          <rect x="76" y="165" width="21" height="10" rx="4" fill="#111"/>
+
+          <!-- cuello -->
+          <rect x="71" y="109" width="16" height="12" rx="4" fill="#363636"/>
+
+          <!-- CABEZA grande Funko -->
+          <ellipse cx="79" cy="80" rx="34" ry="32" fill="#d4b896"/>
+
+          <!-- capucha batman -->
+          <ellipse cx="79" cy="66" rx="33" ry="20" fill="#2c2c2c"/>
+          <path d="M47 76 Q79 58 111 76 L111 93 Q79 104 47 93 Z" fill="#2c2c2c"/>
+          <!-- orejas -->
+          <polygon points="49,71 55,45 65,70" fill="#2c2c2c"/>
+          <polygon points="93,70 103,45 109,71" fill="#2c2c2c"/>
+
+          <!-- ojos Funko gris-azul -->
+          <ellipse cx="67" cy="80" rx="13" ry="13" fill="#b8c8cc"/>
+          <ellipse cx="91" cy="80" rx="13" ry="13" fill="#b8c8cc"/>
+          <ellipse cx="67" cy="81" rx="8.5" ry="9" fill="#3a4a55"/>
+          <ellipse cx="91" cy="81" rx="8.5" ry="9" fill="#3a4a55"/>
+          <ellipse cx="67.5" cy="81" rx="5.5" ry="6" fill="#070707"/>
+          <ellipse cx="91.5" cy="81" rx="5.5" ry="6" fill="#070707"/>
+          <circle cx="71.5" cy="76.5" r="3.2" fill="white" opacity=".93"/>
+          <circle cx="95.5" cy="76.5" r="3.2" fill="white" opacity=".93"/>
+          <circle cx="65"   cy="84"   r="1.2" fill="white" opacity=".38"/>
+          <circle cx="89"   cy="84"   r="1.2" fill="white" opacity=".38"/>
+
+          <!-- boca Batman inclinada hacia beso -->
+          <path d="M70 95 Q79 98 87 93" stroke="#6a4a38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- ══════ GATUBELA (derecha, inclinada hacia la izquierda) ══════ -->
+        <g transform="rotate(-12, 215, 130)">
+          <!-- cuerpo -->
+          <rect x="192" y="118" width="42" height="36" rx="8" fill="#242424"/>
+          <!-- detalle traje -->
+          <line x1="194" y1="126" x2="232" y2="126" stroke="#333" stroke-width="1.2"/>
+          <line x1="194" y1="132" x2="232" y2="132" stroke="#333" stroke-width=".8"/>
+          <!-- cinturón azul -->
+          <rect x="192" y="140" width="42" height="7" rx="3" fill="#1a4a8a"/>
+          <rect x="192" y="140" width="42" height="2.5" rx="1" fill="#2565cc"/>
+          <rect x="206" y="138" width="12" height="11" rx="3" fill="#0f3070"/>
+
+          <!-- brazo izq (abrazando a batman por la espalda) -->
+          <path d="M192 127 Q165 120 148 118" stroke="#242424" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <ellipse cx="146" cy="118" rx="8" ry="7" fill="#242424"/>
+          <!-- brazo der / garras -->
+          <rect x="234" y="122" width="20" height="11" rx="5" fill="#242424"/>
+          <line x1="236" y1="133" x2="236" y2="140" stroke="#555" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="240" y1="133" x2="240" y2="141" stroke="#555" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="244" y1="133" x2="244" y2="141" stroke="#555" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="248" y1="133" x2="248" y2="140" stroke="#555" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- piernas -->
+          <rect x="195" y="151" width="16" height="22" rx="6" fill="#1a1a1a"/>
+          <rect x="213" y="151" width="16" height="22" rx="6" fill="#1a1a1a"/>
+          <!-- botas -->
+          <rect x="191" y="165" width="21" height="10" rx="4" fill="#111"/>
+          <rect x="210" y="165" width="21" height="10" rx="4" fill="#111"/>
+
+          <!-- cuello -->
+          <rect x="205" y="109" width="15" height="12" rx="4" fill="#242424"/>
+
+          <!-- CABEZA grande Funko (piel) -->
+          <ellipse cx="213" cy="80" rx="33" ry="32" fill="#d4b896"/>
+
+          <!-- Cowl/gorro negro con orejas -->
+          <ellipse cx="213" cy="65" rx="31" ry="20" fill="#1c1c1c"/>
+          <path d="M182 75 Q213 57 244 75 L244 91 Q213 102 182 91 Z" fill="#1c1c1c"/>
+          <!-- orejas de gato -->
+          <polygon points="184,71 190,47 200,70" fill="#1c1c1c"/>
+          <polygon points="226,70 236,47 242,71" fill="#1c1c1c"/>
+          <!-- interior orejas lila -->
+          <polygon points="186,69 191,51 198,68" fill="#7a3a6a" opacity=".82"/>
+          <polygon points="228,68 234,51 240,69" fill="#7a3a6a" opacity=".82"/>
+          <!-- borde inferior cowl -->
+          <path d="M183 80 Q213 72 243 80" stroke="#111" stroke-width="2.5" fill="none"/>
+
+          <!-- ojos Funko grandes marrón -->
+          <ellipse cx="201" cy="81" rx="12.5" ry="12.5" fill="#e8e8e8"/>
+          <ellipse cx="225" cy="81" rx="12.5" ry="12.5" fill="#e8e8e8"/>
+          <ellipse cx="201" cy="82" rx="8"  ry="8.5" fill="#3a2800"/>
+          <ellipse cx="225" cy="82" rx="8"  ry="8.5" fill="#3a2800"/>
+          <ellipse cx="201.5" cy="82" rx="5.2" ry="5.8" fill="#070707"/>
+          <ellipse cx="225.5" cy="82" rx="5.2" ry="5.8" fill="#070707"/>
+          <circle cx="205.5" cy="77" r="3"   fill="white" opacity=".93"/>
+          <circle cx="229.5" cy="77" r="3"   fill="white" opacity=".93"/>
+          <circle cx="199"   cy="85" r="1.2" fill="white" opacity=".38"/>
+          <circle cx="223"   cy="85" r="1.2" fill="white" opacity=".38"/>
+
+          <!-- boca Gatubela inclinada al beso -->
+          <path d="M204 95 Q213 99 221 95" stroke="#8a3a4a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M207 95 L213 90 L219 95" stroke="#8a3a4a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- ══════ PUNTO DE BESO (labios que se tocan en el centro) ══════ -->
+        <!-- estrellitas / destellos del beso -->
+        <g class="kiss-dot">
+          <circle cx="150" cy="98" r="5"   fill="#ff3366" opacity=".95"/>
+          <circle cx="150" cy="98" r="8.5" fill="#ff3366" opacity=".25"/>
+          <circle cx="150" cy="98" r="12"  fill="#ff3366" opacity=".10"/>
+        </g>
+        <!-- destellos del beso -->
+        <line x1="150" y1="82" x2="150" y2="76" stroke="#ff6090" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+        <line x1="162" y1="87" x2="167" y2="83" stroke="#ff6090" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="138" y1="87" x2="133" y2="83" stroke="#ff6090" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="165" y1="98" x2="171" y2="98" stroke="#ff6090" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+        <line x1="135" y1="98" x2="129" y2="98" stroke="#ff6090" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+
+        <!-- corazón flotando arriba -->
+        <path d="M150 58 C150 52 142 47 142 54 C142 59 150 67 150 67 C150 67 158 59 158 54 C158 47 150 52 150 58 Z"
+              fill="#ff3366" opacity=".95"/>
+        <!-- corazones pequeños alrededor -->
+        <path d="M128 52 C128 49 124 46 124 50 C124 53 128 57 128 57 C128 57 132 53 132 50 C132 46 128 49 128 52 Z"
+              fill="#ff6688" opacity=".75"/>
+        <path d="M172 52 C172 49 168 46 168 50 C168 53 172 57 172 57 C172 57 176 53 176 50 C176 46 172 49 172 52 Z"
+              fill="#ff6688" opacity=".75"/>
+        <path d="M138 42 C138 40 135 38 135 41 C135 43 138 46 138 46 C138 46 141 43 141 41 C141 38 138 40 138 42 Z"
+              fill="#ff88aa" opacity=".65"/>
+        <path d="M162 42 C162 40 159 38 159 41 C159 43 162 46 162 46 C162 46 165 43 165 41 C165 38 162 40 162 42 Z"
+              fill="#ff88aa" opacity=".65"/>
+      </svg>
+    </div>
+
+    <!-- ══════════════ ROSA ══════════════ -->
+    <div class="rose-wrap" id="roseWrap" onclick="handleClick()">
+      <svg width="148" height="198" viewBox="0 0 160 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- tallo -->
+        <path d="M80 210 Q72 170 75 144 Q78 124 80 109"
+              stroke="#3a7a3a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <!-- hojas -->
+        <path d="M75 160 Q46 149 40 133 Q59 131 75 152 Z" fill="#3a8a3a" opacity=".9"/>
+        <path d="M78 149 Q107 137 112 122 Q94 123 80 146 Z" fill="#4a9a4a" opacity=".85"/>
+        <!-- pétalos exteriores -->
+        <g class="petal" style="--r:-14deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="23" ry="37" fill="#c0184a" opacity=".82"
+                   transform="rotate(-40 80 108) translate(0 -28)"/>
+        </g>
+        <g class="petal" style="--r:16deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="23" ry="37" fill="#c01845" opacity=".82"
+                   transform="rotate(40 80 108) translate(0 -28)"/>
+        </g>
+        <g class="petal" style="--r:-8deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="23" ry="37" fill="#d42050" opacity=".85"
+                   transform="rotate(-15 80 108) translate(0 -30)"/>
+        </g>
+        <g class="petal" style="--r:10deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="23" ry="37" fill="#d42050" opacity=".85"
+                   transform="rotate(15 80 108) translate(0 -30)"/>
+        </g>
+        <g class="petal" style="--r:-18deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="21" ry="31" fill="#e8305e" opacity=".88"
+                   transform="rotate(-60 80 108) translate(0 -26)"/>
+        </g>
+        <g class="petal" style="--r:18deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="80" rx="21" ry="31" fill="#e8305e" opacity=".88"
+                   transform="rotate(60 80 108) translate(0 -26)"/>
+        </g>
+        <!-- pétalos interiores -->
+        <g class="petal" style="--r:-10deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="90" rx="15" ry="23" fill="#f0507a" opacity=".92"
+                   transform="rotate(-20 80 108) translate(0 -22)"/>
+        </g>
+        <g class="petal" style="--r:12deg; transform-origin:80px 108px">
+          <ellipse cx="80" cy="90" rx="15" ry="23" fill="#f0507a" opacity=".92"
+                   transform="rotate(20 80 108) translate(0 -22)"/>
+        </g>
+        <!-- centro -->
+        <ellipse cx="80" cy="84" rx="12"  ry="14"  fill="#ff7aa0" opacity=".97"/>
+        <ellipse cx="80" cy="82" rx="7.5" ry="9.5" fill="#ffa0bb" opacity=".90"/>
+        <ellipse cx="80" cy="81" rx="4.5" ry="5.5" fill="#ffc8d8" opacity=".85"/>
+      </svg>
+    </div>
+
+    <!-- Mensaje oculto -->
+    <div class="msg-box" id="msgBox">
+      <p>&#x1F987; Incluso el Caballero Oscuro</p>
+      <p>encontr&#xF3; su luz en Gotham...</p>
+      <p>y t&#xFA; eres la m&#xED;a. <span style="color:#ff6090;font-size:18px">&#x2665;</span></p>
+      <p class="sub">&#x2014; para siempre, tu Batman</p>
+    </div>
+    <p class="hint" id="hint">Toca la rosa para abrir tu mensaje</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT — todo embebido
+════════════════════════════════════ -->
+<script>
+  /* ── Canvas cielo ── */
+  var canvas = document.getElementById("sky");
+  var ctx    = canvas.getContext("2d");
+  var scene  = document.getElementById("scene");
+  var W, H, stars = [], shootings = [];
+
+  function resize() {
+    W = canvas.width  = scene.offsetWidth;
+    H = canvas.height = scene.offsetHeight;
+  }
+
+  function initStars() {
+    stars = [];
+    for (var i = 0; i < 150; i++) {
+      stars.push({
+        x  : Math.random() * W,
+        y  : Math.random() * H,
+        r  : Math.random() * 1.5 + 0.3,
+        a  : Math.random(),
+        da : (Math.random() - 0.5) * 0.022
+      });
+    }
+  }
+
+  function spawnShooting() {
+    if (Math.random() < 0.022) {
+      shootings.push({
+        x: Math.random() * W * 0.65,
+        y: Math.random() * H * 0.44,
+        vx: Math.random() * 6.5 + 4,
+        vy: Math.random() * 3.2 + 1.5,
+        a: 1, tail: []
+      });
+    }
+  }
+
+  function drawBg() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0,   "#04001a");
+    g.addColorStop(0.5, "#180030");
+    g.addColorStop(1,   "#080010");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var n1 = ctx.createRadialGradient(W*.28, H*.28, 10, W*.28, H*.28, 190);
+    n1.addColorStop(0, "rgba(110,30,180,0.14)"); n1.addColorStop(1, "transparent");
+    ctx.fillStyle = n1; ctx.fillRect(0, 0, W, H);
+
+    var n2 = ctx.createRadialGradient(W*.74, H*.44, 10, W*.74, H*.44, 140);
+    n2.addColorStop(0, "rgba(60,10,120,0.11)"); n2.addColorStop(1, "transparent");
+    ctx.fillStyle = n2; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawStars() {
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.a += s.da;
+      if (s.a > 1 || s.a < 0) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,240,255," + Math.max(0, s.a) + ")";
+      ctx.fill();
+    }
+  }
+
+  function drawShootings() {
+    var alive = [];
+    for (var i = 0; i < shootings.length; i++) {
+      var s = shootings[i];
+      s.tail.push({ x: s.x, y: s.y });
+      if (s.tail.length > 24) s.tail.shift();
+      s.x += s.vx; s.y += s.vy; s.a -= 0.038;
+      if (s.a <= 0) continue;
+
+      if (s.tail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(s.tail[0].x, s.tail[0].y);
+        for (var j = 1; j < s.tail.length; j++) ctx.lineTo(s.tail[j].x, s.tail[j].y);
+        ctx.lineTo(s.x, s.y);
+        var gr = ctx.createLinearGradient(s.tail[0].x, s.tail[0].y, s.x, s.y);
+        gr.addColorStop(0,   "transparent");
+        gr.addColorStop(0.6, "rgba(210,170,255," + (s.a * 0.45) + ")");
+        gr.addColorStop(1,   "rgba(255,248,255," + s.a + ")");
+        ctx.strokeStyle = gr; ctx.lineWidth = 2.3; ctx.lineCap = "round"; ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255," + s.a + ")"; ctx.fill();
+      alive.push(s);
+    }
+    shootings = alive;
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    drawBg(); drawStars(); spawnShooting(); drawShootings();
+    requestAnimationFrame(loop);
+  }
+
+  resize(); initStars(); loop();
+  window.addEventListener("resize", function () { resize(); initStars(); });
+
+  /* ── Corazones flotantes continuos alrededor del beso ── */
+  var burst = document.getElementById("heartsBurst");
+  var kissEmojis = ["&#x2665;", "&#x1F48B;", "&#x1F497;", "&#x2728;", "&#x1F496;"];
+
+  function spawnKissHeart() {
+    var p = document.createElement("div");
+    p.className = "h-particle";
+    p.innerHTML = kissEmojis[Math.floor(Math.random() * kissEmojis.length)];
+    var bx = scene.offsetWidth  * 0.38 + Math.random() * scene.offsetWidth  * 0.24;
+    var by = scene.offsetHeight * 0.10 + Math.random() * scene.offsetHeight * 0.22;
+    p.style.left     = bx + "px";
+    p.style.top      = by + "px";
+    p.style.fontSize = Math.round(10 + Math.random() * 12) + "px";
+    p.style.animationDelay    = (Math.random() * 0.4).toFixed(2) + "s";
+    p.style.animationDuration = (1.8 + Math.random() * 1.0).toFixed(2) + "s";
+    burst.appendChild(p);
+    setTimeout(function (el) { return function () { el.remove(); }; }(p), 3200);
+  }
+
+  setInterval(spawnKissHeart, 600);
+
+  /* ── Rosa interactiva ── */
+  var opened = false;
+
+  function handleClick() {
+    var wrap = document.getElementById("roseWrap");
+    var msg  = document.getElementById("msgBox");
+    var hint = document.getElementById("hint");
+
+    wrap.classList.remove("blooming");
+    void wrap.offsetWidth;
+    wrap.classList.add("blooming");
+    spawnPetals();
+
+    if (!opened) {
+      opened = true;
+      setTimeout(function () {
+        msg.classList.add("visible");
+        hint.textContent = "\u2665 solo para ti, siempre \u2665";
+      }, 500);
+    }
+  }
+
+  function spawnPetals() {
+    var emojis = ["🌸", "✿", "❀", "💗", "💖", "🦇"];
+    for (var i = 0; i < 14; i++) {
+      var p = document.createElement("div");
+      p.className   = "petal-particle";
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left             = (28 + Math.random() * 44) + "%";
+      p.style.top              = (32 + Math.random() * 18) + "%";
+      p.style.animationDelay   = (Math.random() * 0.5).toFixed(2) + "s";
+      p.style.animationDuration= (1.2 + Math.random() * 0.9).toFixed(2) + "s";
+      p.style.fontSize         = Math.round(11 + Math.random() * 11) + "px";
+      scene.appendChild(p);
+      setTimeout(function (el) { return function () { el.remove(); }; }(p), 2600);
+    }
+  }
+</script>
+</body>
+</html>
